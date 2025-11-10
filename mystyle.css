@@ -1,0 +1,184 @@
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+   
+   footer {
+      text-align: center;
+    }
+
+    .container {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 500px;
+      width: 100%;
+    }
+
+    h1 {
+      text-align: center;
+      color: blue;
+      margin-bottom: 10px;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      margin: 20px 0;
+      padding: 15px;
+      background: light navy;
+      border-radius: 10px;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: grey;
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: bold;
+      color: blue;
+    }
+
+    .stat-value.won {
+      color: green;
+    }
+
+    .stat-value.lost {
+      color: red;
+    }
+
+    .game-section {
+      margin: 20px 0;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    input {
+      flex: 1;
+      padding: 12px;
+      font-size: 18px;
+      border: 2px solid white;
+      border-radius: 8px;
+      transition: border-color 0.3s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: light blue;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .guess-btn {
+      background: light green;
+      color: black;
+    }
+
+    .guess-btn:hover:not(:disabled) {
+      background: green;
+      transform: translateY(-2px);
+    }
+
+    .guess-btn:disabled {
+      background: grey;
+      cursor: not-allowed;
+    }
+
+    .reset-btn {
+      background: green;
+      color: white;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .reset-btn:hover {
+      background: light green;
+    }
+
+    .message {
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .message.success {
+      background: white;
+      color: dark green;
+      border: 2px solid light green;
+    }
+
+    .message.error {
+      background: white;
+      color: dark red;
+      border: 2px solid light red;
+    }
+
+    .message.hint {
+      background: white;
+      color: blue;
+      border: 2px solid light blue;
+    }
+
+    .attempts-section {
+      margin-top: 20px;
+    }
+
+    .attempts-title {
+      font-weight: bold;
+      color: dark grey;
+      margin-bottom: 10px;
+    }
+
+    .attempts-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 40px;
+    }
+
+    .attempt-badge {
+      background: light blue;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .hidden {
+      display: none;
+    }

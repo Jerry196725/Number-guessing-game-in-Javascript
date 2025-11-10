@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+
+    <head>
+
+	<meta charset="UTF-8">
+	<title> Guess The Number Game </title>
+	<link rel="stylesheet" href="mystyle.css">
+        <!-- 
+          This is the head section. 
+          It includes optional information about the web page (author, date, etc)
+          It must include the charater set and the title
+        -->
+    </head>
+
+    <body>
+  	<div class="container">
+    		<h1>Guess the Number</h1>
+    		<p style="text-align: center; color: #666; margin-bottom: 20px;">Guess a number between 1 and 100</p>
+
+    		<div class="stats">
+      			<div class="stat">
+        			<div class="stat-label">Games Won</div>
+        			<div class="stat-value won" id="gamesWon">0</div>
+      		</div>
+      		<div class="stat">
+        		<div class="stat-label">Games Lost</div>
+        		<div class="stat-value lost" id="gamesLost">0</div>
+      		</div>
+      		<div class="stat">
+        		<div class="stat-label">Attempts Left</div>
+        		<div class="stat-value" id="attemptsLeft">7</div>
+      		</div>
+    	</div>
+
+    	<div class="game-section">
+      		<div id="messageBox" class="hidden"></div>
+
+      	<div class="input-group">
+        	<input 
+          		type="number" 
+          		id="guessInput" 
+          		placeholder="Enter your guess" 
+         		min="1" 
+          		max="100"
+          		autofocus
+        	>
+        	<button class="guess-btn" id="guessBtn">Guess</button>
+      	</div>
+
+      	<button class="reset-btn" id="resetBtn">New Game</button>
+    	</div>
+
+    	<div class="attempts-section">
+      		<div class="attempts-title">Your Guesses:</div>
+      		<div class="attempts-list" id="attemptsList"></div>
+    		</div>
+  	</div>
+
+  	<script>
+    		class GuessTheNumberGame {
+      			constructor() {
+        			this.min = 1;
+        			this.max = 99;
+        			this.maxAttempts = 7;
+        			this.gamesWon = 0;
+        			this.gamesLost = 0;
+        			this.reset();
+      		}
+
+      	reset() {
+        	this.secretNumber = Math.floor(Math.random() * (this.max - this.min + 1)) + this.min;
+        	this.attempts = [];
+        	this.gameOver = false;
+        	this.lastGuessHint = '';
+      	}
+
+     	makeGuess(guess) {
+        	if (this.gameOver) {
+          		return { error: "Game is over. Start a new game!" };
+        	}
+
+        	const num = parseInt(guess);
+        
+        	if (isNaN(num)) {
+          		return { error: "Please enter a valid number" };
+        	}
+
+        	if (num < this.min || num > this.max) {
+          		return { error: `Number must be between ${this.min} and ${this.max}` };
+        	}
+
+        	if (this.attempts.includes(num)) {
+          		return { error: "You already guessed that number!" };
+        	}
+
+        	this.attempts.push(num);
+
+        	if (num === this.secretNumber) {
+          		this.gameOver = true;
+          		this.gamesWon++;
+          		return {
+            			result: "won",
+            			message: `Congratulations! You guessed the number ${this.secretNumber} in ${this.attempts.length} attempts!`
+          		};
+        	}
+
+        	if (this.attempts.length >= this.maxAttempts) {
+          		this.gameOver = true;
+          		this.gamesLost++;
+          		return {
+            			result: "lost",
+            			message: `You Lost! The number was ${this.secretNumber}`
+          		};
+        	}
+
+        	this.lastGuessHint = num < this.secretNumber ? "low" : "high";
+        	const remaining = this.maxAttempts - this.attempts.length;
+        
+        	return {
+          		result: "continue",
+          		message: `Your guess was too ${this.lastGuessHint}! Try ${num < this.secretNumber ? 'higher' : 'lower'}. (${remaining} attempts left)`
+        	};
+      	}
+
+      	getAttemptsLeft() {
+        	return this.maxAttempts - this.attempts.length;
+      	}
+    }
+
+    	// Initialize game
+    	const game = new GuessTheNumberGame();
+    	const guessInput = document.getElementById('guessInput');
+    	const guessBtn = document.getElementById('guessBtn');
+    	const resetBtn = document.getElementById('resetBtn');
+    	const messageBox = document.getElementById('messageBox');
+    	const attemptsList = document.getElementById('attemptsList');
+    	const gamesWonEl = document.getElementById('gamesWon');
+    	const gamesLostEl = document.getElementById('gamesLost');
+    	const attemptsLeftEl = document.getElementById('attemptsLeft');
+
+    	function updateUI() {
+      		gamesWonEl.textContent = game.gamesWon;
+      		gamesLostEl.textContent = game.gamesLost;
+      		attemptsLeftEl.textContent = game.getAttemptsLeft();
+
+      		// Update attempts list
+      		attemptsList.innerHTML = '';
+      		game.attempts.forEach(attempt => {
+        		const badge = document.createElement('div');
+        		badge.className = 'attempt-badge';
+        		badge.textContent = attempt;
+        		attemptsList.appendChild(badge);
+      		});
+
+      		// Disable input if game is over
+      		guessInput.disabled = game.gameOver;
+     		guessBtn.disabled = game.gameOver;
+    	}
+
+    		function showMessage(text, type) {
+      			messageBox.textContent = text;
+      			messageBox.className = `message ${type}`;
+      			messageBox.classList.remove('hidden');
+    		}
+
+    	function hideMessage() {
+      		messageBox.classList.add('hidden');
+    	}
+
+    	function handleGuess() {
+      		const guess = guessInput.value;
+      		const result = game.makeGuess(guess);
+
+      		if (result.error) {
+        		showMessage(result.error, 'error');
+        		return;
+      	}
+
+      		if (result.result === 'won') {
+        		showMessage(result.message, 'success');
+      		} else if (result.result === 'lost') {
+        	showMessage(result.message, 'error');
+      		} else {
+        		showMessage(result.message, 'hint');
+      		}
+
+      			updateUI();
+      			guessInput.value = '';
+      			guessInput.focus();
+    		}
+
+    		function resetGame() {
+      			game.reset();
+      			hideMessage();
+      			updateUI();
+      			guessInput.value = '';
+      			guessInput.focus();
+    		}
+
+    		// Event listeners
+   		guessBtn.addEventListener('click', handleGuess);
+    		resetBtn.addEventListener('click', resetGame);
+    
+    		guessInput.addEventListener('keypress', (e) => {
+      			if (e.key === 'Enter') {
+        			handleGuess();
+      			}
+    		});
+
+    	
+    		updateUI();
+  	</script>
+
+	<footer>
+             <!-- Your last name and year here in ALL assignments -->
+		<hr>
+		CST336 Internet Programming. 2025&copy; Jun<br>
+		<strong>Disclaimer:</strong> The information in this webpage is meant for exercise.<br> 
+		<img src="img/csumb.png" alt="CSUMB logo"><br>
+        </footer>
+        
+    </body>
+
+</html>
